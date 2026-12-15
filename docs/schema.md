@@ -32,7 +32,7 @@ One JSON object per line in `corpus/quotes.jsonl`.
 
 ## `opinion` object (HOG-1 Evaluative Governance)
 
-The optional `opinion` block attaches structured evaluative, aesthetic, or heuristic judgment to a quote without mutating its Layer-0 factual provenance. Codified per `hummbl-io/agents` `rules/opinion-governance.md` (HOG-1):
+The optional `opinion` block attaches structured evaluative, aesthetic, or heuristic judgment to a quote without mutating its Layer-0 factual provenance. Codified per `hummbl-io/agents` (internal repo — fleet members only) `rules/opinion-governance.md` (HOG-1):
 
 - `class`: one of `AXIOLOGICAL` | `AESTHETIC` | `CONJECTURAL` | `HEURISTIC` | `HERMENEUTIC` (or short tags `AXIO`, `AESTH`, `CONJ`, `HEUR`, `HERM`)
 - `holder`: identity or perspective of the evaluator (e.g. `agy`, `reuben`, `film-consensus`). Perspective disclosure is mandatory.
