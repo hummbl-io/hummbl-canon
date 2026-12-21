@@ -1,5 +1,5 @@
 # Personal resonance logs stay local
-resonance/*.jsonl
+resonance/**/*.[jJ][sS][oO][nN][lL]
 
 # Python
 __pycache__/

@@ -1,0 +1,33 @@
+name: Corpus checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that personal logs remain untracked
+        run: |
+          logs=$(git ls-files -- ':(icase)resonance/*.jsonl')
+          if [[ -n "$logs" ]]; then
+            echo "::error::Personal resonance logs must stay local."
+            exit 1
+          fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Check public corpus and validator
+        run: |
+          python -B -S scripts/validate_corpus.py
+          python -B -S -m unittest scripts/test_validate_corpus.py
